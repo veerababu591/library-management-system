@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <p class="eyebrow">CAMPUS LIBRARY</p>
+        <h1>Library Management</h1>
+        <p class="subtitle">Manage books, track availability and record book issues.</p>
+      </div>
+      <div class="book-mark">BOOKS</div>
+    </header>
+
+    <section class="stats">
+      <article class="stat-card"><span>Total books</span><strong id="totalBooks">0</strong></article>
+      <article class="stat-card"><span>Available</span><strong id="availableBooks">0</strong></article>
+      <article class="stat-card"><span>Issued</span><strong id="issuedBooks">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2>Add a book</h2>
+      <form id="bookForm" class="book-form">
+        <div class="field">
+          <label for="title">Book title</label>
+          <input id="title" name="title" type="text" placeholder="Enter book title" required>
+        </div>
+        <div class="field">
+          <label for="author">Author</label>
+          <input id="author" name="author" type="text" placeholder="Enter author name" required>
+        </div>
+        <div class="field">
+          <label for="bookCode">Book ID</label>
+          <input id="bookCode" name="bookCode" type="text" placeholder="e.g. BK101" required>
+        </div>
+        <button type="submit">Add Book</button>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <div>
+          <h2>Book collection</h2>
+          <p class="hint">Search and update the status of each book.</p>
+        </div>
+        <input id="searchInput" class="search" type="search" placeholder="Search title, author or ID">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Book details</th><th>Book ID</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="bookTable">
+            <tr><td colspan="4" class="empty">No books added yet. Add your first book above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Library Management System · Demo project</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
